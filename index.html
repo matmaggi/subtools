@@ -22,21 +22,22 @@
 <meta name="twitter:title" content="Ferramentas de legendagem">
 <meta name="twitter:description" content="Revise, busque, compare e organize legendas: 7 ferramentas gratuitas que rodam no navegador.">
 <meta name="twitter:image" content="https://matmaggi.github.io/subtools/og-image.png">
-<meta name="theme-color" content="#0f1318">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23000%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23ffd84a%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M27%2022.5v19l16-9.5z%22%20fill%3D%22%23ffd84a%22%2F%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#0e0e10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23000%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M27%2022.5v19l16-9.5z%22%20fill%3D%22%23ffd23f%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0f1318;
-  --panel:#171d24;
-  --line:#2a323c;
-  --text:#eef0f2;
-  --muted:#98a3af;
-  --sub:#ffd84a;
-  --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#0e0e10;
+  --panel:#18181c;
+  --line:#48484a;
+  --text:#f5f5f6;
+  --muted:#b4b4ba;
+  --sub:#ffd23f;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --title:"Montserrat","Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -53,12 +54,12 @@ body{
   padding:clamp(18px,3vw,28px) clamp(20px,3.5vw,36px);
   border-radius:14px;border:1px solid var(--line);
   background:
-    radial-gradient(100% 140% at 100% 0%,#25313f 0%,transparent 60%),
-    #12171d;
+    radial-gradient(100% 140% at 100% 0%,#2a2a2f 0%,transparent 60%),
+    #18181c;
 }
 .hero h1{
   color:var(--sub);text-transform:uppercase;
-  font-weight:900;font-size:clamp(1.9rem,5.2vw,3.2rem);
+  font-family:var(--title);font-weight:900;font-size:clamp(1.3rem,5.2vw,3rem);
   line-height:1.02;letter-spacing:-.02em;
 }
 .hero p{color:var(--muted);max-width:40ch;margin-top:10px}
@@ -82,19 +83,19 @@ body{
   color:inherit;text-decoration:none;
   transition:border-color .15s,background .15s;
 }
-.tool:hover{border-color:var(--sub);background:#1b222a}
+.tool:hover{border-color:var(--sub);background:#1f1f24}
 .tool:focus-visible{outline:2px solid var(--sub);outline-offset:3px}
 .mark{
   width:52px;height:52px;border-radius:10px;
   display:grid;place-items:center;
   background:#000;color:var(--sub);
-  font-weight:900;font-size:1.15rem;letter-spacing:-.03em;overflow:hidden;
+  font-family:var(--title);font-weight:900;font-size:1.15rem;letter-spacing:-.03em;overflow:hidden;
 }
 .mark svg{width:100%;height:100%;display:block}
-.name{font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
+.name{font-family:var(--title);font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
 .desc{color:var(--muted);font-size:.95rem}
 .tag{
-  font-size:.8rem;color:var(--sub);border:1px solid #5a4f1c;
+  font-size:.8rem;color:var(--sub);border:1px solid #5a4a16;
   padding:2px 10px;border-radius:999px;white-space:nowrap;justify-self:end;
 }
 .tool .info{min-width:0}
@@ -110,18 +111,18 @@ body{
 .ajuda{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.9rem;cursor:help;user-select:none;transition:color .15s,border-color .15s}
 .ajuda:hover,.ajuda:focus-visible{color:var(--sub);border-color:var(--sub);outline:none}
 .ajuda-box{position:fixed;top:16px;left:16px;z-index:50;width:420px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);overflow:auto;padding:14px 18px;
-  background:#12171d;color:var(--text);border:1px solid var(--line);border-top:3px solid var(--sub);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.55);
+  background:#18181c;color:var(--text);border:1px solid var(--line);border-top:3px solid var(--sub);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.55);
   font-size:.92rem;font-weight:400;line-height:1.55;text-align:justify;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal;cursor:auto;
   visibility:hidden;opacity:0;transition:opacity .12s ease .3s,visibility 0s linear .42s}
 .ajuda:hover .ajuda-box,.ajuda:focus .ajuda-box,.ajuda:focus-within .ajuda-box,.ajuda-box:hover{visibility:visible;opacity:1;transition:opacity .12s ease 0s,visibility 0s linear 0s}
-.ajuda-box h2{color:var(--sub);font-size:1.1rem;font-weight:900;margin:0 0 6px;text-align:left}
+.ajuda-box h2{font-family:var(--title);color:var(--sub);font-size:1.1rem;font-weight:900;margin:0 0 6px;text-align:left}
 .ajuda-box h3{font-size:1.05rem;font-weight:700;margin:16px 0 4px;text-align:left}
 .ajuda-box h4{font-size:.95rem;font-weight:700;margin:12px 0 2px;text-align:left}
 .ajuda-box p{margin:6px 0}
 .ajuda-box ul{margin:4px 0;padding-left:22px}
 .ajuda-box li{margin:3px 0}
 .ajuda-box b{color:#fff}
-.ajuda-box code{background:#0a0d11;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.85em}
+.ajuda-box code{background:#0e0e10;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.85em}
 .empty{color:var(--muted);padding:24px 4px}
 footer{margin-top:40px;color:var(--muted);font-size:.85rem;text-align:center}
 footer a{color:var(--sub);text-decoration:underline;text-underline-offset:3px}
@@ -133,6 +134,7 @@ footer a:focus-visible{outline:2px solid var(--sub);outline-offset:3px;border-ra
   .tool{grid-template-columns:44px 1fr;padding:16px}
   .mark{width:44px;height:44px}
   .hero{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(1.4rem,7.6vw,2.4rem)}
   .art{display:none}
   .side{grid-column:1 / -1;grid-template-columns:1fr 26px 36px}
 }
@@ -151,22 +153,22 @@ footer a:focus-visible{outline:2px solid var(--sub);outline-offset:3px;border-ra
       <p>Revise, busque, compare e organize legendas. Escolha uma ferramenta para abrir.</p>
     </div>
     <svg class="art" viewBox="0 0 260 170" fill="none" role="img" aria-label="Vídeo com legendas e linha do tempo">
-      <rect x="6" y="6" width="248" height="118" rx="10" fill="#0a0d11" stroke="#2f3946" stroke-width="2"/>
-      <path d="M6 96 70 56l44 30 38-22 102 52v8H16a10 10 0 0 1-10-10z" fill="#18222c"/>
-      <circle cx="206" cy="36" r="12" fill="#232f3b"/>
-      <circle cx="130" cy="52" r="20" fill="#000" fill-opacity=".55" stroke="#ffd84a" stroke-width="2"/>
-      <path d="M124 43v18l15-9z" fill="#ffd84a"/>
+      <rect x="6" y="6" width="248" height="118" rx="10" fill="#0e0e10" stroke="#48484a" stroke-width="2"/>
+      <path d="M6 96 70 56l44 30 38-22 102 52v8H16a10 10 0 0 1-10-10z" fill="#222227"/>
+      <circle cx="206" cy="36" r="12" fill="#2a2a2f"/>
+      <circle cx="130" cy="52" r="20" fill="#000" fill-opacity=".55" stroke="#ffd23f" stroke-width="2"/>
+      <path d="M124 43v18l15-9z" fill="#ffd23f"/>
       <rect x="52" y="86" width="156" height="12" rx="3" fill="#000" fill-opacity=".8"/>
-      <rect x="58" y="90" width="144" height="4" rx="2" fill="#ffd84a"/>
+      <rect x="58" y="90" width="144" height="4" rx="2" fill="#ffd23f"/>
       <rect x="74" y="102" width="112" height="12" rx="3" fill="#000" fill-opacity=".8"/>
-      <rect x="80" y="106" width="100" height="4" rx="2" fill="#eef0f2"/>
-      <rect x="6" y="136" width="248" height="28" rx="6" fill="#171d24" stroke="#2a323c"/>
-      <rect x="14" y="143" width="52" height="14" rx="3" fill="#ffd84a"/>
-      <rect x="72" y="143" width="38" height="14" rx="3" fill="#ffd84a" fill-opacity=".45"/>
-      <rect x="116" y="143" width="66" height="14" rx="3" fill="#ffd84a"/>
-      <rect x="188" y="143" width="58" height="14" rx="3" fill="#ffd84a" fill-opacity=".45"/>
-      <path d="M112 132v36" stroke="#eef0f2" stroke-width="2"/>
-      <path d="M107 132h10l-5 7z" fill="#eef0f2"/>
+      <rect x="80" y="106" width="100" height="4" rx="2" fill="#f5f5f6"/>
+      <rect x="6" y="136" width="248" height="28" rx="6" fill="#18181c" stroke="#48484a"/>
+      <rect x="14" y="143" width="52" height="14" rx="3" fill="#ffd23f"/>
+      <rect x="72" y="143" width="38" height="14" rx="3" fill="#ffd23f" fill-opacity=".45"/>
+      <rect x="116" y="143" width="66" height="14" rx="3" fill="#ffd23f"/>
+      <rect x="188" y="143" width="58" height="14" rx="3" fill="#ffd23f" fill-opacity=".45"/>
+      <path d="M112 132v36" stroke="#f5f5f6" stroke-width="2"/>
+      <path d="M107 132h10l-5 7z" fill="#f5f5f6"/>
     </svg>
   </header>
 
@@ -228,13 +230,13 @@ const TOOLS = [
 ];
 
 const LOGOS = {
-  "RevTitles": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd84a\" x=\"11\" y=\"14\" width=\"24\" height=\"5\" rx=\"2.5\" opacity=\".6\"/><rect fill=\"#ffd84a\" x=\"11\" y=\"25\" width=\"40\" height=\"6\" rx=\"3\"/><rect fill=\"#ffd84a\" x=\"11\" y=\"36\" width=\"30\" height=\"6\" rx=\"3\" opacity=\".85\"/><circle fill=\"#ffd84a\" cx=\"46\" cy=\"46\" r=\"12\" stroke=\"#000000\" stroke-width=\"3\"/><path fill=\"none\" stroke=\"#000000\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M40.5 46.5l4 4 7-8\" stroke-width=\"3.4\"/></svg>",
-  "SearchTitles": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd84a\" x=\"12\" y=\"12\" width=\"40\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd84a\" x=\"12\" y=\"21\" width=\"26\" height=\"5\" rx=\"2.5\" opacity=\".6\"/><circle fill=\"none\" stroke=\"#ffd84a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" cx=\"27\" cy=\"41\" r=\"10\" stroke-width=\"4.5\"/><path fill=\"none\" stroke=\"#ffd84a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M35 49L47 59\" stroke-width=\"5\"/></svg>",
-  "LexiSub": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd84a\" x=\"11\" y=\"16\" width=\"13\" height=\"5\" rx=\"2.5\"/><path fill=\"none\" stroke=\"#ffd84a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 18.5H36M33 16l3 2.5l-3 2.5\" stroke-width=\"2.6\"/><rect fill=\"#ffd84a\" x=\"41\" y=\"16\" width=\"12\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd84a\" x=\"11\" y=\"30\" width=\"10\" height=\"5\" rx=\"2.5\"/><path fill=\"none\" stroke=\"#ffd84a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 32.5H36M33 30l3 2.5l-3 2.5\" stroke-width=\"2.6\"/><rect fill=\"#ffd84a\" x=\"41\" y=\"30\" width=\"12\" height=\"5\" rx=\"2.5\" opacity=\".6\"/><rect fill=\"#ffd84a\" x=\"11\" y=\"44\" width=\"13\" height=\"5\" rx=\"2.5\"/><path fill=\"none\" stroke=\"#ffd84a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 46.5H36M33 44l3 2.5l-3 2.5\" stroke-width=\"2.6\"/><rect fill=\"#ffd84a\" x=\"41\" y=\"44\" width=\"9\" height=\"5\" rx=\"2.5\"/></svg>",
-  "Ler-gendas": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd84a\" x=\"13\" y=\"22\" width=\"6\" height=\"14\" rx=\"3\"/><rect fill=\"#ffd84a\" x=\"23\" y=\"11\" width=\"6\" height=\"30\" rx=\"3\"/><rect fill=\"#ffd84a\" x=\"33\" y=\"15\" width=\"6\" height=\"22\" rx=\"3\"/><rect fill=\"#ffd84a\" x=\"43\" y=\"23\" width=\"6\" height=\"12\" rx=\"3\"/><rect fill=\"#ffd84a\" x=\"12\" y=\"47\" width=\"40\" height=\"4.5\" rx=\"2.25\"/><rect fill=\"#ffd84a\" x=\"20\" y=\"55\" width=\"24\" height=\"4.5\" rx=\"2.25\"/></svg>",
-  "TranscriAÇÃO": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd84a\" x=\"26\" y=\"8\" width=\"12\" height=\"23\" rx=\"6\"/><path fill=\"none\" stroke=\"#ffd84a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.5 26a12.5 12.5 0 0 0 25 0M32 38.5V43\" stroke-width=\"3.5\"/><rect fill=\"#ffd84a\" x=\"12\" y=\"48\" width=\"40\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd84a\" x=\"20\" y=\"56\" width=\"24\" height=\"4\" rx=\"2\"/></svg>",
-  "Comparador de Legendas": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd84a\" x=\"11\" y=\"14\" width=\"18\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd84a\" x=\"11\" y=\"24\" width=\"14\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd84a\" x=\"11\" y=\"34\" width=\"18\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd84a\" x=\"35\" y=\"14\" width=\"18\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd84a\" x=\"35\" y=\"24\" width=\"18\" height=\"5\" rx=\"2.5\" opacity=\".55\"/><rect fill=\"#ffd84a\" x=\"35\" y=\"34\" width=\"18\" height=\"5\" rx=\"2.5\"/><path fill=\"none\" stroke=\"#ffd84a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 49H44M26 44L20 49L26 54M38 44L44 49L38 54\" stroke-width=\"3.5\"/></svg>",
-  "ExcelTitles": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd84a\" x=\"14\" y=\"16\" width=\"36\" height=\"8\" rx=\"2\" opacity=\".55\"/><rect fill=\"none\" stroke=\"#ffd84a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" x=\"12\" y=\"14\" width=\"40\" height=\"36\" rx=\"5\" stroke-width=\"3.5\"/><path fill=\"none\" stroke=\"#ffd84a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 32H52M12 41H52M26 24V50M38 24V50\" stroke-width=\"3\"/></svg>"
+  "RevTitles": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd23f\" x=\"11\" y=\"14\" width=\"24\" height=\"5\" rx=\"2.5\" opacity=\".6\"/><rect fill=\"#ffd23f\" x=\"11\" y=\"25\" width=\"40\" height=\"6\" rx=\"3\"/><rect fill=\"#ffd23f\" x=\"11\" y=\"36\" width=\"30\" height=\"6\" rx=\"3\" opacity=\".85\"/><circle fill=\"#ffd23f\" cx=\"46\" cy=\"46\" r=\"12\" stroke=\"#000000\" stroke-width=\"3\"/><path fill=\"none\" stroke=\"#000000\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M40.5 46.5l4 4 7-8\" stroke-width=\"3.4\"/></svg>",
+  "SearchTitles": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd23f\" x=\"12\" y=\"12\" width=\"40\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd23f\" x=\"12\" y=\"21\" width=\"26\" height=\"5\" rx=\"2.5\" opacity=\".6\"/><circle fill=\"none\" stroke=\"#ffd23f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" cx=\"27\" cy=\"41\" r=\"10\" stroke-width=\"4.5\"/><path fill=\"none\" stroke=\"#ffd23f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M35 49L47 59\" stroke-width=\"5\"/></svg>",
+  "LexiSub": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd23f\" x=\"11\" y=\"16\" width=\"13\" height=\"5\" rx=\"2.5\"/><path fill=\"none\" stroke=\"#ffd23f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 18.5H36M33 16l3 2.5l-3 2.5\" stroke-width=\"2.6\"/><rect fill=\"#ffd23f\" x=\"41\" y=\"16\" width=\"12\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd23f\" x=\"11\" y=\"30\" width=\"10\" height=\"5\" rx=\"2.5\"/><path fill=\"none\" stroke=\"#ffd23f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 32.5H36M33 30l3 2.5l-3 2.5\" stroke-width=\"2.6\"/><rect fill=\"#ffd23f\" x=\"41\" y=\"30\" width=\"12\" height=\"5\" rx=\"2.5\" opacity=\".6\"/><rect fill=\"#ffd23f\" x=\"11\" y=\"44\" width=\"13\" height=\"5\" rx=\"2.5\"/><path fill=\"none\" stroke=\"#ffd23f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 46.5H36M33 44l3 2.5l-3 2.5\" stroke-width=\"2.6\"/><rect fill=\"#ffd23f\" x=\"41\" y=\"44\" width=\"9\" height=\"5\" rx=\"2.5\"/></svg>",
+  "Ler-gendas": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd23f\" x=\"13\" y=\"22\" width=\"6\" height=\"14\" rx=\"3\"/><rect fill=\"#ffd23f\" x=\"23\" y=\"11\" width=\"6\" height=\"30\" rx=\"3\"/><rect fill=\"#ffd23f\" x=\"33\" y=\"15\" width=\"6\" height=\"22\" rx=\"3\"/><rect fill=\"#ffd23f\" x=\"43\" y=\"23\" width=\"6\" height=\"12\" rx=\"3\"/><rect fill=\"#ffd23f\" x=\"12\" y=\"47\" width=\"40\" height=\"4.5\" rx=\"2.25\"/><rect fill=\"#ffd23f\" x=\"20\" y=\"55\" width=\"24\" height=\"4.5\" rx=\"2.25\"/></svg>",
+  "TranscriAÇÃO": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd23f\" x=\"26\" y=\"8\" width=\"12\" height=\"23\" rx=\"6\"/><path fill=\"none\" stroke=\"#ffd23f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.5 26a12.5 12.5 0 0 0 25 0M32 38.5V43\" stroke-width=\"3.5\"/><rect fill=\"#ffd23f\" x=\"12\" y=\"48\" width=\"40\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd23f\" x=\"20\" y=\"56\" width=\"24\" height=\"4\" rx=\"2\"/></svg>",
+  "Comparador de Legendas": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd23f\" x=\"11\" y=\"14\" width=\"18\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd23f\" x=\"11\" y=\"24\" width=\"14\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd23f\" x=\"11\" y=\"34\" width=\"18\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd23f\" x=\"35\" y=\"14\" width=\"18\" height=\"5\" rx=\"2.5\"/><rect fill=\"#ffd23f\" x=\"35\" y=\"24\" width=\"18\" height=\"5\" rx=\"2.5\" opacity=\".55\"/><rect fill=\"#ffd23f\" x=\"35\" y=\"34\" width=\"18\" height=\"5\" rx=\"2.5\"/><path fill=\"none\" stroke=\"#ffd23f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 49H44M26 44L20 49L26 54M38 44L44 49L38 54\" stroke-width=\"3.5\"/></svg>",
+  "ExcelTitles": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect fill=\"#000000\" width=\"64\" height=\"64\" rx=\"16\"/><rect fill=\"#ffd23f\" x=\"14\" y=\"16\" width=\"36\" height=\"8\" rx=\"2\" opacity=\".55\"/><rect fill=\"none\" stroke=\"#ffd23f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" x=\"12\" y=\"14\" width=\"40\" height=\"36\" rx=\"5\" stroke-width=\"3.5\"/><path fill=\"none\" stroke=\"#ffd23f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 32H52M12 41H52M26 24V50M38 24V50\" stroke-width=\"3\"/></svg>"
 };
 /* resumo de cada ferramenta (o parágrafo de apresentação do README), mostrado no balão "?" */
 const READMES = {"RevTitles": "<h2>RevTitles<\/h2><p>O RevTitles revisa um arquivo de legenda inteiro e aponta erros de ortografia, gramática, pontuação, formatação e tempo, seguindo o guia de estilo da Netflix. Também compara a tradução com o original usando IA. Funciona no navegador, sem instalação.<\/p>", "SearchTitles": "<h2>SearchTitles<\/h2><p>O SearchTitles pesquisa palavras e frases em várias legendas ao mesmo tempo, mostra as falas ao redor e, se você carregar a tradução, exibe a versão traduzida da mesma fala. É útil para manter a consistência em séries e conferir como um termo foi usado antes.<\/p>", "LexiSub": "<h2>LexiSub<\/h2><p>O LexiSub analisa as legendas de um projeto com IA e cria um glossário com personagens (e gênero), lugares, organizações, títulos e expressões, com sugestão de tradução e notas. A cada episódio novo, ele mostra só os termos novos para você aprovar.<\/p>", "Ler-gendas": "<h2>Ler-gendas<\/h2><p>O Ler-gendas transforma a legenda (ou qualquer texto) em um texto corrido e lê em voz alta, frase por frase, destacando o trecho que está sendo lido. Ouvir o texto ajuda a perceber palavras trocadas, repetidas, concordância e frases que não soam naturais.<\/p>", "TranscriAÇÃO": "<h2>TranscriAÇÃO<\/h2><p>O TranscriAÇÃO transforma o áudio de um arquivo em legendas com tempo, quebras de linha e duração já ajustados. Dá para usar serviços online ou rodar o Whisper direto no seu computador, de graça.<\/p>", "Comparador de Legendas": "<h2>Comparador de Legendas<\/h2><p>O Comparador de Legendas coloca a versão original e a modificada lado a lado, pareia as legendas automaticamente e classifica cada diferença. Serve para conferir revisões, entender o que o QC alterou ou checar atualizações de template.<\/p>", "ExcelTitles": "<h2>ExcelTitles<\/h2><p>O ExcelTitles junta a legenda template (inglês) e a legenda final (português) em um arquivo .xlsx com três colunas: tempo inicial, template e tradução. É útil para entregas que pedem planilha, revisões, relatórios e glossários.<\/p>"};
