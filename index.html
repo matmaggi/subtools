@@ -262,7 +262,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'
 function render(items){
   list.innerHTML = items.map(t => `
     <li>
-      <a class="tool" href="${esc(t.url)}">
+      <a class="tool" href="${esc(t.url)}" target="_blank" rel="noopener">
         <div class="mark" aria-hidden="true">${LOGOS[t.name] || esc(initials(t.name))}</div>
         <div class="info">
           <div class="name">${esc(t.name)}</div>
