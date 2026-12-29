@@ -17,6 +17,7 @@ O SubTools é a página inicial de um conjunto de ferramentas criadas para o dia
 | [**LexiSub**](https://matmaggi.github.io/lexisub/) | Glossário inteligente de nomes e termos (KNP) | Glossário |
 | [**Ler-gendas**](https://matmaggi.github.io/ler-gendas/) | Ouça sua legenda em voz alta e marque o que corrigir | Áudio |
 | [**TranscriAÇÃO**](https://matmaggi.github.io/TranscriACAO/) | Transcreva áudio ou vídeo em legendas prontas para editar | Transcrição |
+| [**ExtrAÇÃO**](https://matmaggi.github.io/extrACAO/) | Extraia legendas queimadas no vídeo e gere legendas prontas para editar | Extração |
 | [**Comparador de Legendas**](https://matmaggi.github.io/comparadordelegendas/) | Compare as mudanças de duas versões de uma legenda em detalhes | Comparação |
 | [**ExcelTitles**](https://matmaggi.github.io/exceltitles/) | Template e tradução alinhados lado a lado em uma planilha | Planilha |
 
@@ -29,7 +30,7 @@ As ferramentas trabalham com os formatos mais usados em plataformas de streaming
 ## Privacidade
 
 - As legendas são lidas e processadas no seu navegador. Nada é enviado para servidores do SubTools.
-- Os recursos de IA (no RevTitles, no LexiSub e no TranscriAÇÃO) e a verificação ortográfica online do RevTitles são opcionais. Quando você usa um deles, o texto ou o áudio vai apenas para o serviço que você escolheu.
+- Os recursos de IA (no RevTitles, no LexiSub, no TranscriAÇÃO e no ExtrAÇÃO) e a verificação ortográfica online do RevTitles são opcionais. Quando você usa um deles, o texto, o áudio ou os recortes de imagem das legendas vão apenas para o serviço que você escolheu.
 - As chaves de API só ficam guardadas no navegador se você marcar essa opção.
 
 ## Página inicial
