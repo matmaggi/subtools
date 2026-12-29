@@ -309,5 +309,25 @@ list.addEventListener("keydown", e => { if (e.target.closest && e.target.closest
 
 render(TOOLS);
 </script>
+<!-- dentro de outra página (site), a altura é a do conteúdo, e não a da janela -->
+<script>if (window.parent !== window) document.body.style.minHeight = "0";</script>
+
+<!-- ALTURA AUTOMÁTICA (iframe do Wix): avisa a página de fora qual é a altura do conteúdo.
+     Funciona junto com o código colocado em Configurações > Código personalizado do Wix. -->
+<script>
+(function () {
+  var ultima = 0;
+  function enviarAltura() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (!h || Math.abs(h - ultima) < 2) return;      // só avisa se a altura mudou de verdade
+    ultima = h;
+    try { window.parent.postMessage({ type: "embedded-auto-height", height: h }, "*"); } catch (e) {}
+  }
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(enviarAltura).observe(document.body);
+  window.addEventListener("resize", enviarAltura);
+  window.addEventListener("load", enviarAltura);
+  enviarAltura();
+})();
+</script>
 </body>
 </html>
